@@ -1,0 +1,35 @@
+
+.main-div {
+    position:fixed;
+    display:block;
+    width:100%;
+    height:100%;
+    top:0;
+    left:0;
+    background-color:rgba(0, 0, 0, 0.4);
+    z-index:3000;
+
+    .contain-progress-spinner {
+        position:absolute;	
+        top:50%; 
+        left:50%; 
+        transform: translate(-50%,-50%);
+    }
+}
+
+@keyframes ui-progress-spinner-color {
+    100%,
+    0% {
+        stroke: #6ec5ff;
+    }
+    40% {
+        stroke: #6ec5ff;
+    }
+    66% {
+        stroke: #6ec5ff;
+    }
+    80%,
+    90% {
+        stroke: #6ec5ff;
+    }
+}

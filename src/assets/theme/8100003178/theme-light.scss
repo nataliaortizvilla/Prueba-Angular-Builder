@@ -1,0 +1,75 @@
+
+//Colores
+$primaryColor: #27348B;
+$secondaryColor: #FFC200;
+$alternativeOneColor: #00A6E2;
+$alternativeTwoColor: #FFD656;
+
+$primaryDarkColor: $secondaryColor;
+$primaryDarkerColor: #2170E7;
+$primaryTextColor: #FFFFFF;
+
+//gris
+$primaryGrayColor: #2B2B2B;
+$secondaryGrayColor: #515965;
+$alternativeGrayOneColor: #989797;
+
+$highlightBg: $primaryColor;
+$highlightTextColor: $primaryTextColor;
+$borderRadius: 4px !default;
+$fontFamily: MavenPro;
+$fontSize: 0.875rem;
+
+//button secondary
+$secondaryButtonTextColor: $primaryGrayColor;
+$secondaryButtonTextHoverColor: $primaryGrayColor;
+$secondaryButtonTextActiveColor: $primaryGrayColor;
+
+//buttonhover
+$buttonHoverBg: $alternativeOneColor;
+$buttonHoverBorderColor: $alternativeOneColor;
+$buttonTextHoverColor: $primaryGrayColor;
+
+//LightColor
+$primaryLightColor: #69B7FF;
+
+//LighterColor
+$primaryLighterColor: rgba($primaryColor,.2);
+$secondaryLighterColor: rgba($secondaryColor,.2);
+$alternativeOneLighterColor: rgba($alternativeOneColor,.2);
+$alternativeTwoLighterColor: rgba($alternativeTwoColor,.2);
+
+
+//components
+$secondaryButtonBg: $secondaryColor;
+
+//Table config
+$tableCellContentAlignment: center;
+
+//Radio Button Config
+$inputHoverBorderColor: #D4D6D9; //mismo de suface-d
+//icon
+$radiobuttonIconActiveColor: $primaryColor;
+//highlight
+$radiobuttonActiveBorderColor: $inputHoverBorderColor;
+$radiobuttonActiveBg: $primaryColor;
+//highlight hover
+$radiobuttonActiveHoverBorderColor: $inputHoverBorderColor;
+$radiobuttonActiveHoverBg: $primaryColor;
+$radiobuttonIconActiveHoverColor: $primaryTextColor;
+//input-filled
+$inputFilledBg: $primaryTextColor;
+$inputFilledHoverBg: $primaryTextColor;
+$radiobuttonActiveBg: $primaryTextColor;
+$radiobuttonActiveHoverBg: $primaryTextColor;
+
+
+//divider
+$dividerSize: 2px;
+$dividerColor: $inputHoverBorderColor;
+
+
+$varPrueba: red;
+
+
+@import '../../sass/theme/_theme_light';

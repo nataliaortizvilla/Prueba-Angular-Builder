@@ -1,0 +1,29 @@
+@font-face {
+    font-family: "MavenPro";
+    font-style: normal;
+    font-weight: 300;
+    src: url("../fonts/MavenPro-Medium.ttf");
+    /* IE9 Compat Modes */
+    src: local("MavenPro-Medium"), local("MavenPro-Medium"), url("../fonts/MavenPro-Medium.ttf']}?#iefix") format("embedded-opentype"), url("../fonts/MavenPro-Medium.ttf") format("ttf"), url("../fonts/MavenPro-Medium.ttf") format("ttf"), url("../fonts/MavenPro-Medium.ttf") format("truetype"), url("../fonts/MavenPro-Medium.svg']}#MavenPro-Medium") format("svg");
+    /* Legacy iOS */
+}
+  /* source-sans-pro-regular - latin_latin-ext */
+@font-face {
+    font-family: "MavenPro";
+    font-style: normal;
+    font-weight: 400;
+    src: url("../fonts/MavenPro-Regular.ttf']}");
+    /* IE9 Compat Modes */
+    src: local("MavenPro-Regular"), local("MavenPro-Regular"), url("../fonts/MavenPro-Regular.ttf']}?#iefix") format("embedded-opentype"), url("../fonts/MavenPro-Regular.ttf") format("ttf"), url("../fonts/MavenPro-Regular.ttf") format("ttf"), url("../fonts/MavenPro-Regular.ttf") format("truetype"), url("../fonts/MavenPro-Regular.svg']}#MavenPro-Regular") format("svg");
+    /* Legacy iOS */
+}
+  /* source-sans-pro-700 - latin_latin-ext */
+@font-face {
+    font-family: "MavenPro";
+    font-style: normal;
+    font-weight: 700;
+    src: url("../fonts/MavenPro-Bold.ttf']}");
+    /* IE9 Compat Modes */
+    src: local("MavenPro-Bold"), local("MavenPro-Bold"), url("../fonts/MavenPro-Bold.ttf']}?#iefix") format("embedded-opentype"), url("../fonts/MavenPro-Bold.ttf") format("ttf"), url("../fonts/MavenPro-Bold.ttf") format("ttf"), url("../fonts/MavenPro-Bold.ttf") format("truetype"), url("../fonts/MavenPro-Bold.svg']}#MavenPro-Bold") format("svg");
+    /* Legacy iOS */
+}

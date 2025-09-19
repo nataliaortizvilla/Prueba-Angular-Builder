@@ -1,0 +1,166 @@
+{
+	"ADMIN": "",
+	"ALERTA": {
+		"exito": "Salvo com sucesso.",
+		"error": "O serviço não está disponível.",
+		"error404": "O serviço não foi encontrado. Verifique com o administrador do sistema.",
+		"default": "Ocorreu um erro desconhecido. Verifique com o administrador do sistema."
+	},
+	"APP-TITLE":"Superflex",
+	"BOTONES": {
+		"btnPagar": "Pagar",
+		"btnLimpiar": "Limpar",
+		"btnBuscar": "Pesquisar",
+		"btnCancelar": "Cancelar",
+		"btnGuardar": "Salvar",
+		"btnSolicitar": "Solicitar",
+		"btnConsultar": "Consultar e Solicitar",
+		"btnAgregarCarrito": "Adicionar",
+		"btnRegresar": "Voltar",
+		"btnContinuar": "Próximo",
+		"btnEditar": "Editar",
+		"btnFiltrar": "Filtro",
+		"btnFinalizar": "Finalizar",
+		"btnConfirmar": "Confirme"
+	},
+	"CARRO_COMPRAS":{
+		"transaccion":{
+			"exito": "Transação bem-sucedida.",
+			"noApuestas": "Não são permitidas mais apostas",
+			"noAdicionar": "Não é possível adicionar transações ao carrinho de compras. Você deve primeiro imprimir as transações bem-sucedidas e limpá-las.",
+			"guardar": "Transação adicionada ao carrinho de compras.",
+			"limpiar": "Lembre-se de imprimir ou validar as transações pendentes.",
+			"validarCantidad": "Debe haber al menos una transacción en el carro de compras."
+		}
+	},
+	"CONFIGURACION_IMPRESION": {
+		"portzuul": 8015,
+		"protocolozuul": "N",
+		"ipportwebsocket": "ws://127.0.0.1:1987/",
+		"expired": 60000,
+		"bnetrecaudos": "Bnet.Recaudos_2018",
+		"secuencia": "",
+		"timeoutlogin": 60,
+		"login": "",
+		"generalinfo": {
+			"empresa": "CODESA",
+			"copyright": "Todos los derechos reservados",
+			"direccion": "Rua 13 No. 22A - 24",
+			"ubicacion": "Cali, Colombia",
+			"telefono": "(+57) 899 0606"
+		}
+	},
+	"FINTURNO" : {
+		"headerModalFinTurno": "Confirmação",
+		"msgModalFinTurno": "¿Você quer registrar o final do seu turno?",
+		"btnAceptar": "Aceitar",
+		"btnCancelar": "Cancelar"
+	},
+	"FORM_ERRORS":{
+		"required" : "O campo obrigatório",
+		"pattern" : "Preencha os dados válidos",
+		"minlength" : "Carateres mínimos solicitados",
+		"maxlength" : "Máximo de caracteres solicitados",
+		"confirmarCelular": "Os campos de número de celular não coincidem",
+		"confirmarValor": "Os campos de valor não correspondem",
+		"min": "O campo deve ser maior",
+		"max": "O campo deve ser menor",
+		"email": "Formato de email inválido",
+		"emailValidation": "Formato de email inválido",
+		"sinDefinir": "Adicione o nome do controle ao array de mensagens e defina a mensagem em FormErrors da linguagem i18n",
+		"listaAutocompletarValidation": "Uma opção não foi selecionada",
+		"match": "Los valores de los campos sem coincidência",
+		"placeholder": "Escrever"
+	},
+	"LOGOUT": {
+		"lbLogOut": "Fechar Sessão",
+		"lbFinTurno": "Fim do turno"
+	},
+	"MENU":{
+		"recargas" : "Recargas",
+		"paquetes" : "Pacotes",
+		"recargas-vertical" : "Recargas verticais"
+	},
+	"MENSAJES":{
+		"confirmar": "Confirme os detalhes de ",
+		"impresion_papeleria":{
+				"key": "confirmPapeleriaBlanca",
+				"header": {
+					"venta": "Oferta",
+					"exito": "sucesso!",
+					"advertencia": "brinco!",
+					"error": "rejeitado!",
+					"exclamacion": "¡"
+				},
+				"message": "Confirme a mudança do papel de carta branco",
+				"accept":	"Aceitar"
+		},
+		"error": {
+			"key": "confirmarTransaccion",
+			"header": "Aviso",
+			"message": "Transação recusada"
+		},
+		"advertencia": {
+			"key": "confirmarDatos",
+			"header": "Aviso",
+			"message": "Os dados da venda da recarga não coincidem"
+		}
+
+	},
+	"PRIMENG": {
+		"dayNames": ["Domingo", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"],
+		"dayNamesShort": ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"],
+		"dayNamesMin": ["DO", "LU", "MA", "MI", "JU", "VI", "SA"],
+		"monthNames": ["JANEIRO", "FEVEREIRO", "MARÇO", "ABRIL", "MAIO", "JUNHO", "JULHO", "AGOSTO", "SETEMBRO", "OUTUBRO", "NOVEMBRO", " DEZEMBRO "],
+		"monthNamesShort": ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SET", "OCT", "NOV", " DEC "],
+		"today": "Hoje",
+		"clear": "Limpar",
+		"weekHeader": "Wk"
+	},
+	"USUARIO": {
+		"lbCambioContrasena": "Cambio de contraseña"
+	},
+	"TABLA": {
+		"sinresultados": "Nenhum registro disponível"
+	},
+	"MODAL_BUSCADOR_MAESTRA": {
+		"lbFiltrar": "Filtrar",
+		"lbPlaceholder": "Buscar",
+		"btnCancelar": "Cancelar",
+		"btnAplicar": "Aplicar"
+	},
+	"RECARGAS_PREPAGO":{
+		"FormErrors":{
+			"required" : "O campo obrigatório",
+			"pattern" : "Preencha os dados válidos",
+			"minlength" : "Carateres mínimos solicitados",
+			"maxlength" : "Máximo de caracteres solicitados",
+			"confirmarCelular": "Os campos de número de celular não coincidem",
+			"confirmarValor": "Os campos de valor não correspondem",
+			"valorMinimo": "O campo deve ser maior",
+			"valorMaximo": "O campo deve ser menor"
+		},
+		"lbTitulo": "Recargas para vendas pré-pagas",
+		"alertTitulo": "Refis",
+		"ventaText": "venda do Refil",
+		"cmbOperadores": "Operadores",
+		"txtNumCelular": "Número celular",
+		"txtNumCelularConfirmar": "Confirme o número do celular",
+		"txtValor": "Valor",
+		"txtValorConfirmar": "Confirme o valor",
+		"btnPagar": "Pagar",
+		"preview":	"Recarregue o que você está fazendo",
+		"btnLimpiar": "Limpar",
+		"lblValor1": "Valor mínimo",
+		"lblValor2": "e valor máximo",
+		"cmbTipoVenta": "Tipo de Venda",
+		"cmbOperacion": "Operação",
+		"txtIdentificacion": "EU IRIA",
+		"txtNombre": "Nome",
+		"placeholder": "Selecione uma opção",
+		"confirm": "Tem certeza de que deseja adicionar a recarga de saldo pré-pago ao carrinho de compras?",
+		"resumen": {
+			"titulo": "Resumo de Venda"
+		}
+	}
+}

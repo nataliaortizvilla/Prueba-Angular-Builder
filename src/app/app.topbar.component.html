@@ -1,0 +1,18 @@
+<sf-topbar-menu
+    [logoActive]="logoActive"
+    [environment]="environment"
+    [activeTopbarItem]="appMain.activeTopbarItem"
+    [userProfileService]="userProfileService"
+    [alertService]="alertService"
+    [turnosService]="turnosService"
+    [carroService]="carroService"
+    [authService]="authService"
+    [idiomas]="idiomas"
+    [sidebarActive]="appMain.sidebarStatic"
+    [idiomaSeleccionado]="idiomaSeleccionado"
+    [urlPropiedades]="environment.apiPropiedades"
+    (topbarClick)="appMain.onMenuButtonClick($event)"
+    (itemProfile)="appMain.onTopbarItemClick($event)"
+></sf-topbar-menu>
+
+<app-menu></app-menu>

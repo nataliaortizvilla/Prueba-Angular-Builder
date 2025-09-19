@@ -1,0 +1,1 @@
+export interface MedioPago{nombre:string;codigo:string}

@@ -1,0 +1,7 @@
+{
+  "/mt-api": {
+    "target": "http://localhost:9400",
+    "secure": false
+  }
+}
+

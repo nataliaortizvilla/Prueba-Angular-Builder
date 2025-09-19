@@ -1,0 +1,18 @@
+{
+    "PORTZUUL": 8015,
+    "PROTOCOLOZUUL": "N",
+    "IPPORTWEBSOCKET": "ws://127.0.0.1:1987/",
+    "EXPIRED": 60000,
+    "BNETRECAUDOS": "Bnet.Recaudos_2018",
+    "SECUENCIA": "",
+    "TIMEOUTLOGIN": 60,
+    "lOGIN": "",
+    "GENERALINFO": {
+        "EMPRESA": "CODESA",
+        "COPYRIGHT": "Todos los derechos reservados",
+        "DIRECCION": "Calle 13 No. 22A - 24",
+        "UBICACION": "Cali, Colombia",
+        "TELEFONO": "(+57) 899 0606"
+    }
+
+}

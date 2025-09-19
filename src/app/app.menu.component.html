@@ -1,0 +1,25 @@
+<sf-sidebar-menu
+    [appMain]="appMain"
+    [environment]="environment"
+    *ngIf="!appMain.sidebarActive"
+    [logo] = "logoDisable"
+    [sidebarActive]="appMain.sidebarActive"
+    (sidebarClick)="appMain.onSidebarClick($event)"
+    (sidebarMoseOver)="appMain.onSidebarMouseOver($event)"
+    (sidebarMouseLeave)="appMain.onSidebarMouseLeave($event)"
+    (toggleMenu)="appMain.onToggleMenu($event)"
+    class ="sidebar-disable"
+></sf-sidebar-menu>
+
+<sf-sidebar-menu
+    [appMain]="appMain"
+    [environment]="environment"
+    *ngIf="appMain.sidebarActive"
+    [logo] = "logoActive"
+    [sidebarActive]="appMain.sidebarActive"
+    (sidebarClick)="appMain.onSidebarClick($event)"
+    (sidebarMoseOver)="appMain.onSidebarMouseOver($event)"
+    (sidebarMouseLeave)="appMain.onSidebarMouseLeave($event)"
+    (toggleMenu)="appMain.onToggleMenu($event)"
+    class="sidebar-active"
+></sf-sidebar-menu>

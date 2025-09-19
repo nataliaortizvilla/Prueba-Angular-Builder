@@ -1,0 +1,57 @@
+/* Add your customizations of the theme styles here */
+
+.layout-dashboard {
+	.accesos {
+        .component-primary{
+			color: $primaryTextColor;
+			background: $primaryColor;
+            border: 1px solid $primaryColor;
+            .st0 {
+                fill: $primaryTextColor;
+            }
+		}
+        .component-secondary{
+            color: $primaryColor;
+            background: $secondaryColor;
+            .st0 {
+                fill: $primaryColor;
+            }
+        }
+        .component-alterno1{
+            color: $primaryColor;
+            background: $alternativeOneColor;
+            .st0 {
+                fill: $primaryColor;
+            }
+        }
+        .component-alterno2{
+            color: $primaryColor;
+            background: $highlightTextColor;
+            border: 1px solid $primaryColor;
+            .st0 {
+                fill: $primaryColor;
+            }
+        }
+    }
+    .overview-box.primary {
+		color: $primaryColor;
+		background: $primaryLighterColor;
+        .st0 {
+            fill: $primaryColor;
+        }
+	}
+	.overview-box.secondary {
+		color: $alternativeOneColor;
+		background: $alternativeOneLighterColor;
+        .st0 {
+            fill: $alternativeOneColor;
+        }
+	}
+	.overview-box.three {
+		color: $primaryColor;
+		background: $alternativeTwoLighterColor;
+        .st0 {
+            fill: $primaryColor;
+        }
+    }
+}

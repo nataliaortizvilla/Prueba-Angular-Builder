@@ -1,0 +1,99 @@
+<p-dialog
+    header="{{ 'USER PROFILE' | translate }}" [(visible)]="displayDialog"
+    (onHide)="onHide.emit()"
+    [modal]="true"
+    [responsive]="true"
+    [resizable]="false"
+    [maximizable]="true"
+    [contentStyle]="{'overflow':'visible'}"
+    [baseZIndex]="1000"
+    [style]="{'width':'600px'}"
+    >
+
+	<div style="padding: 1rem 0;">
+		<div class="p-grid p-col-12 p-justify-between" style="border-bottom: 1px solid #EEEEEE; padding-bottom: .5rem;">
+			<span>	{{'USER EMAIL'|translate}}: <strong>{{ infoDialgo.email }}</strong> </span>
+			<button type="button" pButton type="button" label="{{ 'UPDATE PASSWORD' | translate }}" (click)="dPass=true" ></button>
+		</div>
+
+		<p>{{'USER LANGAUGE'|translate}}</p>
+
+		<div class="p-grid p-col-12 p-justify-between">
+			<p-dropdown [options]="infoDialgo.listOfLanguages" placeholder="{{'SELECT'|translate}}"
+				[formControl]="langActive"  [baseZIndex]="10000" optionLabel="description">
+			</p-dropdown>
+			<button type="button" pButton type="button" label="{{ 'UPDATE LANGUAGE' | translate }}" (click)="dConfirm=true" ></button>
+		</div>
+	</div>
+
+</p-dialog>
+
+
+
+
+<p-dialog header="{{ 'CONFIRM' | translate }}" [(visible)]="dConfirm" [modal]="true" [maximizable]="true"
+	[minY]="150" [responsive]="true" [closable]="true" [baseZIndex]="2000" [resizable]="false"
+	[style]="{'width':'300px'}">
+
+	<div class="p-grid">
+
+        <h3 class="p-col-12" style="margin-bottom: 10px;">{{'ENTER YOUR PASSWORD'|translate}}</h3>
+
+		<div class="p-col-12">
+			<span class="p-float-label">
+				<input [formControl]='confirmPass' id="float-input-confirmPass"
+					class="p-col-12" type="password" pInputText autocomplete="off">
+				<label for="float-input-confirmPass">{{ "PASSWORD" | translate }}</label>
+			</span>
+		</div>
+
+		<div class="p-grid p-nogutter p-justify-end p-col-12" style="margin-top: .5rem;">
+			<button type="button" (click)="updateUserLang()" pButton label="{{ 'CONFIRM' | translate }}" [disabled]="!confirmPass.valid"></button>
+		</div>
+	</div>
+
+</p-dialog>
+
+<p-dialog header="{{ 'UPDATE PASSWORD' | translate }}" [(visible)]="dPass" [modal]="true" [maximizable]="true"
+    [responsive]="true" [baseZIndex]="2000" [resizable]="false" [style]="{'width':'450px'}">
+
+	<form [formGroup]="passwordForm" (ngSubmit)="onSubmitPassword()" >
+        <div class="p-fluid p-formgrid p-grid">
+
+            <h3 class="p-col-12" style="margin-bottom: 10px;">{{'ENTER YOUR PASSWORD'|translate}}</h3>
+            <sf-input-text class="p-lg-12 p-md-12" [type]="'password'" formControlName="oldPassword" label="{{'OLD PASSWORD' | translate}}"></sf-input-text>
+
+            <h3 class="p-col-12" style="margin-bottom: 10px;">{{'ENTER YOUR NEW PASSWORD AND CONFIRM' | translate}}</h3>
+            <sf-input-text class="p-lg-6 p-md-6" [type]="'password'" formControlName="password" label="{{'NEW PASSWORD' | translate}}"></sf-input-text>
+            <sf-input-text class="p-lg-6 p-md-6" [type]="'password'" formControlName="confirmPassword" label="{{'CONFIRM PASSWORD'|translate}}"></sf-input-text>
+
+            <div class="p-grid p-nogutter p-justify-between p-col-12" style="margin-top: .5rem;">
+				<div>
+					<div *ngIf="!isPassMatch">
+						<p style="color:gray; margin: 0;">{{'PASSWORDS DO NOT MATCH'|translate}}</p>
+					</div>
+					<div *ngIf="isInvalidFormPass && isPassMatch">
+						<p style="color:gray; margin: 0;">{{'INVALID PASSWORD'|translate}}</p>
+					</div>
+				</div>
+                <p-button [type]="'submit'" label="{{ 'CONFIRM' | translate }}" [disabled]="!passwordForm.valid" ></p-button>
+			</div>
+
+        </div>
+	</form>
+
+</p-dialog>
+
+
+<p-toast position="top-right" key="passToast" [baseZIndex]="5000">
+	<ng-template let-message pTemplate="message">
+		<div style="text-align: left">
+			<p style="margin: 0;">{{'PASSWORD POLICY'|translate}}</p>
+			<small style="display: block;">{{'PLEASE MAKE SURE THE PASSWORD HAS:'|translate}}</small>
+			<small style="display: block;">{{'-8 CHARACTERS'|translate}}</small>
+			<small style="display: block;">{{'-UPPER CASE AND LOWER CASE LETTER(S)'|translate}}</small>
+			<small style="display: block;">{{'-ONE OR MORE NUMBER'|translate}}</small>
+			<small style="display: block;">{{'-ONE OR MORE SPECIAL CHARACTER(S)'|translate}}</small>
+		</div>
+	</ng-template>
+</p-toast>

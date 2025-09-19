@@ -1,0 +1,48 @@
+{
+	"root": true,
+	"ignorePatterns": ["projects/**/*"],
+	"overrides": [
+		{
+			"files": ["*.ts"],
+			"parserOptions": {
+				"project": ["tsconfig.json", "e2e/tsconfig.json"],
+				"createDefaultProgram": true
+			},
+			"extends": [
+				"eslint:recommended",
+				"airbnb-base",
+				"airbnb-typescript/base",
+				"prettier",
+				"plugin:@typescript-eslint/eslint-recommended",
+				"plugin:@typescript-eslint/recommended",
+				"plugin:prettier/recommended"
+			],
+			"plugins": ["prettier"],
+			"rules": {
+				"prettier/prettier": "off",
+				"import/no-unresolved": "off",
+				"import/prefer-default-export": "off",
+				"sort-imports": "off",
+				"lines-between-class-members": "off",
+				"@typescript-eslint/lines-between-class-members": ["off", "always", { "exceptAfterSingleLine": true }],
+				"no-plusplus": "warn",
+				"prefer-template": "warn",
+				"no-empty-function": "off",
+				"@typescript-eslint/no-empty-function": ["warn"],
+				"import/order": "warn",
+				"no-useless-constructor": "off",
+				"no-lonely-if": "warn",
+				"prefer-const": "warn",
+				"class-methods-use-this": "off",
+				"no-restricted-syntax": ["error", "LabeledStatement", "WithStatement"],
+				"dot-notation": "off",
+				"@typescript-eslint/dot-notation": "off"
+			}
+		},
+		{
+			"files": ["*.html"],
+			"extends": ["plugin:@angular-eslint/template/recommended"],
+			"rules": {}
+		}
+	]
+}

@@ -1,0 +1,1341 @@
+<form [formGroup]="regRecargasForm">
+  <div class="card">
+      <h5>{{'RECARGAS_PREPAGO.lbTitulo' | translate}}</h5>
+      <div class="p-fluid p-formgrid p-grid ">
+          <div class="p-field p-col-12 p-md-6">
+              <sf-input-text formControlName="identificacion"
+              #identificacion
+              autofocus
+              label="{{'RECARGAS_PREPAGO.txtIdentificacion' | translate}} (*)"
+              (copy)="$event.preventDefault()"
+              (onBlur)="consultarUsuarioPrepago()"
+              placeholder=" {{'RECARGAS_PREPAGO.txtIdentificacion' | translate | lowercase }}"
+              ></sf-input-text>
+          </div>
+          <div class="p-field p-col-12 p-md-6">
+              <sf-input-text formControlName="nombreCompleto" label="{{'RECARGAS_PREPAGO.txtNombre' | translate}} (*)"
+              (copy)="$event.preventDefault()"
+              (paste)="$event.preventDefault()"
+              placeholder=" {{'RECARGAS_PREPAGO.txtNombre' | translate}}"
+              ></sf-input-text>
+          </div>
+          <div class="p-field p-col-12 p-md-6">
+              <sf-input-number formControlName="valor" label="{{'RECARGAS_PREPAGO.txtValor' | translate}} (*)"
+              [placeholder]=0
+              [mode]="'currency'"
+              (copy)="$event.preventDefault()"
+              (paste)="$event.preventDefault()"
+              ></sf-input-number>
+          </div>
+          <div class="p-field p-col-12 p-md-6">
+              <sf-input-number formControlName="confValor"
+              label="{{'RECARGAS_PREPAGO.txtValorConfirmar' | translate}} (*)"
+              [placeholder]=0
+              [mode]="'currency'"
+              (copy)="$event.preventDefault()"
+              (paste)="$event.preventDefault()"
+              ></sf-input-number>
+          </div>
+      </div>
+          <div class="p-d-flex">
+              <div class="p-ml-auto">
+              <sf-limpiar-btn
+                  (click)="limpiar()">
+              </sf-limpiar-btn>
+              <sf-agregar-carrito-btn
+                  #agregarCarrito
+                  [isDisabled]="validarFormulario()"
+                  (click)="mostrarConfirmacionCompra(false)">
+              </sf-agregar-carrito-btn>
+
+              <!--<superflex-pagar-btn [isDisabled]="validarFormulario()" (click)="mostrarConfirmacionVentaDirecta()" ></superflex-pagar-btn>-->
+          </div>
+
+      </div>
+  </div>
+  <p-confirmDialog key="confirmarTransaccion" acceptButtonStyleClass="p-button-primary" rejectButtonStyleClass="p-button-outlined"></p-confirmDialog>
+  <p-confirmDialog key="confirmarPapeleriaBlanca" icon="pi pi-exclamation-triangle" acceptButtonStyleClass="p-button-primary" rejectButtonStyleClass="p-button-outlined"></p-confirmDialog>
+  <p-confirmDialog key="confirmarDatos" icon="pi pi-exclamation-triangle" acceptButtonStyleClass="p-button-primary" rejectButtonStyleClass="p-button-outlined"></p-confirmDialog>
+</form>
+
+<p-dialog header="{{encabezadoAlerta}}" [(visible)]="estaAlertaActiva" class="custom-warn">
+  <div class="row">
+      <em class="pi pi-exclamation-triangle"></em>{{mensajeAlerta}}
+  </div>
+</p-dialog>
+
+<div class="card" >
+    <div class="p-formgrid">
+        <form [formGroup]="regRecargasForm">
+          <h4> Componentes de superflex: </h4>
+          <div class="p-col-12 p-grid">
+            <!--Agregar btn-->
+            <div class="p-col-6">
+              <h6>Agregar al carrito: sf-agregar-carrito-btn:</h6>
+              <div class="p-grid">
+                <div class="p-col-4">
+                  <p>Disable: true</p>
+                  <sf-agregar-carrito-btn
+                    #agregarCarrito
+                    [isDisabled]="true"
+                    icon=""
+                    [class]=""
+                    (click)="mostrarConfirmacionCompra(false)">
+                  </sf-agregar-carrito-btn>
+                </div>
+                <div class="p-col-4">
+                  <p>Disable: false</p>
+                  <sf-agregar-carrito-btn
+                    #agregarCarrito
+                    [isDisabled]="false"
+                    icon=""
+                    [class]=""
+                    (click)="mostrarConfirmacionCompra(false)">
+                  </sf-agregar-carrito-btn>
+                </div>
+                <div class="p-col-4">
+                  <p>Con Icon</p>
+                  <sf-agregar-carrito-btn
+                    #agregarCarrito
+                    [isDisabled]="false"
+                    icon="pi pi-check"
+                    [class]=""
+                    (click)="mostrarConfirmacionCompra(false)">
+                  </sf-agregar-carrito-btn>
+                </div>
+              </div>
+            </div>
+            <!--Atras button-->
+            <div class="p-col-6">
+              <h6>Atras: sf-atras-btn:</h6>
+              <div class="p-grid">
+                <div class="p-col-4">
+                  <p>Disable: true</p>
+                  <sf-atras-btn
+                    [isDisabled]="true"
+                    icon=""
+                    [class]=""
+                    (click)="funcionDePrueba()"
+                    >
+                  </sf-atras-btn>
+                </div>
+                <div class="p-col-4">
+                  <p>Disable: false</p>
+                  <sf-atras-btn
+                    [isDisabled]="false"
+                    icon=""
+                    [class]=""
+                    (click)="funcionDePrueba()"
+                    >
+                  </sf-atras-btn>
+                </div>
+                <div class="p-col-4">
+                  <p>Con Icon</p>
+                  <sf-atras-btn
+                    [isDisabled]="false"
+                    icon="pi pi-check"
+                    [class]=""
+                    (click)="funcionDePrueba()"
+                    >
+                  </sf-atras-btn>
+                </div>
+              </div>
+            </div>
+            <!--Buscar button-->
+            <div class="p-col-6">
+              <h6>Buscar: sf-buscar-btn:</h6>
+              <div class="p-grid">
+                <div class="p-col-4">
+                  <p>Disable: true</p>
+                  <sf-buscar-btn
+                    [isDisabled]="true"
+                    icon=""
+                    [class]=""
+                    (click)="funcionDePrueba()"
+                    >
+                  </sf-buscar-btn>
+                </div>
+                <div class="p-col-4">
+                  <p>Disable: false</p>
+                  <sf-buscar-btn
+                    [isDisabled]="false"
+                    icon=""
+                    [class]=""
+                    (click)="funcionDePrueba()"
+                    >
+                  </sf-buscar-btn>
+                </div>
+                <div class="p-col-4">
+                  <p>Con Icon</p>
+                  <!-- <sf-buscar-btn
+                    [label]="'hola danielito'"
+                    [isDisabled]="false"
+                    icon="pi pi-check"
+                    [class]=""
+                    (click)="funcionDePrueba()"
+                    >
+                  </sf-buscar-btn> -->
+                  <sf-buscar-btn
+                    [isDisabled]="false"
+                    icon="pi pi-check"
+                    [class]=""
+                    (click)="funcionDePrueba()"
+                    >
+                  </sf-buscar-btn>
+                </div>
+              </div>
+            </div>
+            <!--Cancelar button-->
+            <div class="p-col-6">
+              <h6>Cancelar: sf-cancelar-btn:</h6>
+              <div class="p-grid">
+                <div class="p-col-4">
+                  <p>Disable: true</p>
+                  <sf-cancelar-btn
+                    [isDisabled]="true"
+                    icon=""
+                    [class]=""
+                    (click)="funcionDePrueba()"
+                    >
+                  </sf-cancelar-btn>
+                </div>
+                <div class="p-col-4">
+                  <p>Disable: false</p>
+                  <sf-cancelar-btn
+                    [isDisabled]="false"
+                    icon=""
+                    [class]=""
+                    (click)="funcionDePrueba()"
+                    >
+                  </sf-cancelar-btn>
+                </div>
+                <div class="p-col-4">
+                  <p>Con Icon</p>
+                  <sf-cancelar-btn
+                    [isDisabled]="false"
+                    icon="pi pi-check"
+                    [class]=""
+                    (click)="funcionDePrueba()"
+                    >
+                  </sf-cancelar-btn>
+                </div>
+              </div>
+            </div>
+            <!--Confirmar button-->
+            <div class="p-col-6">
+              <h6>Confirmar: sf-confirmar-btn:</h6>
+              <div class="p-grid">
+                <div class="p-col-4">
+                  <p>Disable: true</p>
+                  <sf-confirmar-btn
+                    [isDisabled]="true"
+                    icon=""
+                    [class]=""
+                    (click)="funcionDePrueba()"
+                    >
+                  </sf-confirmar-btn>
+                </div>
+                <div class="p-col-4">
+                  <p>Disable: false</p>
+                  <sf-confirmar-btn
+                    [isDisabled]="false"
+                    icon=""
+                    [class]=""
+                    (click)="funcionDePrueba()"
+                    >
+                  </sf-confirmar-btn>
+                </div>
+                <div class="p-col-4">
+                  <p>Con Icon</p>
+                  <sf-confirmar-btn
+                    [isDisabled]="false"
+                    icon="pi pi-check"
+                    [class]=""
+                    (click)="funcionDePrueba()"
+                    >
+                  </sf-confirmar-btn>
+                </div>
+              </div>
+            </div>
+            <!--editar button-->
+            <div class="p-col-6">
+              <h6>Editar: sf-editar-btn:</h6>
+              <div class="p-grid">
+                <div class="p-col-4">
+                  <p>Disable: true</p>
+                  <sf-editar-btn
+                    [isDisabled]="true"
+                    icon=""
+                    [class]=""
+                    (click)="funcionDePrueba()"
+                    >
+                  </sf-editar-btn>
+                </div>
+                <div class="p-col-4">
+                  <p>Disable: false</p>
+                  <sf-editar-btn
+                    [isDisabled]="false"
+                    icon=""
+                    [class]=""
+                    (click)="funcionDePrueba()"
+                    >
+                  </sf-editar-btn>
+                </div>
+                <div class="p-col-4">
+                  <p>Con Icon</p>
+                  <sf-editar-btn
+                    [isDisabled]="false"
+                    icon="pi pi-check"
+                    [class]=""
+                    (click)="funcionDePrueba()"
+                    >
+                  </sf-editar-btn>
+                </div>
+              </div>
+            </div>
+            <!--filtro button-->
+            <div class="p-col-6">
+              <h6>Filtro: sf-filtro-btn:</h6>
+              <div class="p-grid">
+                <div class="p-col-4">
+                  <p>Disable: true</p>
+                  <sf-filtro-btn
+                    [isDisabled]="true"
+                    icon=""
+                    [class]=""
+                    (click)="funcionDePrueba()"
+                    >
+                  </sf-filtro-btn>
+                </div>
+                <div class="p-col-4">
+                  <p>Disable: false</p>
+                  <sf-filtro-btn
+                    [isDisabled]="false"
+                    icon=""
+                    [class]=""
+                    (click)="funcionDePrueba()"
+                    >
+                  </sf-filtro-btn>
+                </div>
+                <div class="p-col-4">
+                  <p>Con Icon</p>
+                  <sf-filtro-btn
+                    [isDisabled]="false"
+                    icon="pi pi-check"
+                    [class]=""
+                    (click)="funcionDePrueba()"
+                    >
+                  </sf-filtro-btn>
+                </div>
+              </div>
+            </div>
+            <!--finalizar button-->
+            <div class="p-col-6">
+              <h6>Finalizar: sf-finalizar-btn:</h6>
+              <div class="p-grid">
+                <div class="p-col-4">
+                  <p>Disable: true</p>
+                  <sf-finalizar-btn
+                    [isDisabled]="true"
+                    icon=""
+                    [class]=""
+                    (click)="funcionDePrueba()"
+                    >
+                  </sf-finalizar-btn>
+                </div>
+                <div class="p-col-4">
+                  <p>Disable: false</p>
+                  <sf-finalizar-btn
+                    [isDisabled]="false"
+                    icon=""
+                    [class]=""
+                    (click)="funcionDePrueba()"
+                    >
+                  </sf-finalizar-btn>
+                </div>
+                <div class="p-col-4">
+                  <p>Con Icon</p>
+                  <sf-finalizar-btn
+                    [isDisabled]="false"
+                    icon="pi pi-check"
+                    [class]=""
+                    (click)="funcionDePrueba()"
+                    >
+                  </sf-finalizar-btn>
+                </div>
+              </div>
+            </div>
+            <!--guardar button-->
+            <div class="p-col-6">
+              <h6>Guardar: sf-guardar-btn:</h6>
+              <div class="p-grid">
+                <div class="p-col-4">
+                  <p>Disable: true</p>
+                  <sf-guardar-btn
+                    [isDisabled]="true"
+                    icon=""
+                    [class]=""
+                    (click)="funcionDePrueba()"
+                    >
+                  </sf-guardar-btn>
+                </div>
+                <div class="p-col-4">
+                  <p>Disable: false</p>
+                  <sf-guardar-btn
+                    [isDisabled]="false"
+                    icon=""
+                    [class]=""
+                    (click)="funcionDePrueba()"
+                    >
+                  </sf-guardar-btn>
+                </div>
+                <div class="p-col-4">
+                  <p>Con Icon</p>
+                  <sf-guardar-btn
+                    [isDisabled]="false"
+                    icon="pi pi-check"
+                    [class]=""
+                    (click)="funcionDePrueba()"
+                    >
+                  </sf-guardar-btn>
+                </div>
+              </div>
+            </div>
+            <!--limpiar button-->
+            <div class="p-col-6">
+              <h6>Limpiar: sf-limpiar-btn:</h6>
+              <div class="p-grid">
+                <div class="p-col-4">
+                  <p>Disable: true</p>
+                  <sf-limpiar-btn
+                    [isDisabled]="true"
+                    icon=""
+                    [class]=""
+                    (click)="funcionDePrueba()"
+                    >
+                  </sf-limpiar-btn>
+                </div>
+                <div class="p-col-4">
+                  <p>Disable: false</p>
+                  <sf-limpiar-btn
+                    [isDisabled]="false"
+                    icon=""
+                    [class]=""
+                    (click)="funcionDePrueba()"
+                    >
+                  </sf-limpiar-btn>
+                </div>
+                <div class="p-col-4">
+                  <p>Con Icon</p>
+                  <sf-limpiar-btn
+                    [isDisabled]="false"
+                    icon="pi pi-check"
+                    [class]=""
+                    (click)="funcionDePrueba()"
+                    >
+                  </sf-limpiar-btn>
+                </div>
+              </div>
+            </div>
+            <!--pagar button-->
+            <div class="p-col-6">
+              <h6>Pagar: sf-pagar-btn:</h6>
+              <div class="p-grid">
+                <div class="p-col-4">
+                  <p>Disable: true</p>
+                  <sf-pagar-btn
+                    [isDisabled]="true"
+                    icon=""
+                    [class]=""
+                    (click)="funcionDePrueba()"
+                    >
+                  </sf-pagar-btn>
+                </div>
+                <div class="p-col-4">
+                  <p>Disable: false</p>
+                  <sf-pagar-btn
+                    [isDisabled]="false"
+                    icon=""
+                    [class]=""
+                    (click)="funcionDePrueba()"
+                    >
+                  </sf-pagar-btn>
+                </div>
+                <div class="p-col-4">
+                  <p>Con Icon</p>
+                  <sf-pagar-btn
+                    [isDisabled]="false"
+                    icon="pi pi-check"
+                    [class]=""
+                    (click)="funcionDePrueba()"
+                    >
+                  </sf-pagar-btn>
+                </div>
+              </div>
+            </div>
+            <!-- Cerrar -btn -->
+            <div class="p-col-6">
+              <h6>Cerrar: sf-cerrar-btn:</h6>
+              <div class="p-grid">
+                <div class="p-col-4">
+                  <p>Disable: true</p>
+                  <sf-cerrar-btn
+                    [isDisabled]="true"
+                    icon=""
+                    [class]=""
+                    (click)="funcionDePrueba()"
+                    >
+                  </sf-cerrar-btn>
+                </div>
+                <div class="p-col-4">
+                  <p>Disable: false</p>
+                  <sf-cerrar-btn
+                    [isDisabled]="false"
+                    icon=""
+                    [class]=""
+                    (click)="funcionDePrueba()"
+                    >
+                  </sf-cerrar-btn>
+                </div>
+                <div class="p-col-4">
+                  <p>Con Icon</p>
+                  <sf-cerrar-btn
+                    [isDisabled]="false"
+                    icon="pi pi-check"
+                    [class]=""
+                    (click)="funcionDePrueba()"
+                    >
+                  </sf-cerrar-btn>
+                </div>
+              </div>
+            </div>
+            <!-- Consultar-btn -->
+            <div class="p-col-6">
+              <h6>Consultar: sf-consultar-btn:</h6>
+              <div class="p-grid">
+                <div class="p-col-4">
+                  <p>Disable: true</p>
+                  <sf-consultar-btn
+                    [isDisabled]="true"
+                    icon=""
+                    [class]=""
+                    (click)="funcionDePrueba()"
+                    >
+                  </sf-consultar-btn>
+                </div>
+                <div class="p-col-4">
+                  <p>Disable: false</p>
+                  <sf-consultar-btn
+                    [isDisabled]="false"
+                    icon=""
+                    [class]=""
+                    (click)="funcionDePrueba()"
+                    >
+                  </sf-consultar-btn>
+                </div>
+                <div class="p-col-4">
+                  <p>Con Icon</p>
+                  <sf-consultar-btn
+                    [isDisabled]="false"
+                    icon="pi pi-check"
+                    [class]=""
+                    (click)="funcionDePrueba()"
+                    >
+                  </sf-consultar-btn>
+                </div>
+              </div>
+            </div>
+            <!-- Enviar-btn -->
+            <div class="p-col-6">
+              <h6>Enviar: sf-enviar-btn:</h6>
+              <div class="p-grid">
+                <div class="p-col-4">
+                  <p>Disable: true</p>
+                  <sf-enviar-btn
+                    [isDisabled]="true"
+                    icon=""
+                    [class]=""
+                    (click)="funcionDePrueba()"
+                    >
+                  </sf-enviar-btn>
+                </div>
+                <div class="p-col-4">
+                  <p>Disable: false</p>
+                  <sf-enviar-btn
+                    [isDisabled]="false"
+                    icon=""
+                    [class]=""
+                    (click)="funcionDePrueba()"
+                    >
+                  </sf-enviar-btn>
+                </div>
+                <div class="p-col-4">
+                  <p>Con Icon</p>
+                  <sf-enviar-btn
+                    [isDisabled]="false"
+                    icon="pi pi-check"
+                    [class]=""
+                    (click)="funcionDePrueba()"
+                    >
+                  </sf-enviar-btn>
+                </div>
+              </div>
+            </div>
+            <!-- Imprimir-btn -->
+            <div class="p-col-6">
+              <h6>Imprimir: sf-imprimir-btn:</h6>
+              <div class="p-grid">
+                <div class="p-col-4">
+                  <p>Disable: true</p>
+                  <sf-imprimir-btn
+                    [isDisabled]="true"
+                    icon=""
+                    [class]=""
+                    (click)="funcionDePrueba()"
+                    >
+                  </sf-imprimir-btn>
+                </div>
+                <div class="p-col-4">
+                  <p>Disable: false</p>
+                  <sf-imprimir-btn
+                    [isDisabled]="false"
+                    icon=""
+                    [class]=""
+                    (click)="funcionDePrueba()"
+                    >
+                  </sf-imprimir-btn>
+                </div>
+                <div class="p-col-4">
+                  <p>Con Icon</p>
+                  <sf-imprimir-btn
+                    [isDisabled]="false"
+                    icon="pi pi-check"
+                    [class]=""
+                    (click)="funcionDePrueba()"
+                    >
+                  </sf-imprimir-btn>
+                </div>
+              </div>
+            </div>
+            <!-- Redimir-btn -->
+            <div class="p-col-6">
+              <h6>Redimir: sf-redimir-btn:</h6>
+              <div class="p-grid">
+                <div class="p-col-4">
+                  <p>Disable: true</p>
+                  <sf-redimir-btn
+                    [isDisabled]="true"
+                    icon=""
+                    [class]=""
+                    (click)="funcionDePrueba()"
+                    >
+                  </sf-redimir-btn>
+                </div>
+                <div class="p-col-4">
+                  <p>Disable: false</p>
+                  <sf-redimir-btn
+                    [isDisabled]="false"
+                    icon=""
+                    [class]=""
+                    (click)="funcionDePrueba()"
+                    >
+                  </sf-redimir-btn>
+                </div>
+                <div class="p-col-4">
+                  <p>Con Icon</p>
+                  <sf-redimir-btn
+                    [isDisabled]="false"
+                    icon="pi pi-check"
+                    [class]=""
+                    (click)="funcionDePrueba()"
+                    >
+                  </sf-redimir-btn>
+                </div>
+              </div>
+            </div>
+            <!-- Siguiente-btn -->
+            <div class="p-col-6">
+              <h6>Siguiente: sf-siguiente-btn:</h6>
+              <div class="p-grid">
+                <div class="p-col-4">
+                  <p>Disable: true</p>
+                  <sf-siguiente-btn
+                    [isDisabled]="true"
+                    icon=""
+                    [class]=""
+                    (click)="funcionDePrueba()"
+                    >
+                  </sf-siguiente-btn>
+                </div>
+                <div class="p-col-4">
+                  <p>Disable: false</p>
+                  <sf-siguiente-btn
+                    [isDisabled]="false"
+                    icon=""
+                    [class]=""
+                    (click)="funcionDePrueba()"
+                    >
+                  </sf-siguiente-btn>
+                </div>
+                <div class="p-col-4">
+                  <p>Con Icon</p>
+                  <sf-siguiente-btn
+                    [isDisabled]="false"
+                    icon="pi pi-check"
+                    [class]=""
+                    (click)="funcionDePrueba()"
+                    >
+                  </sf-siguiente-btn>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="p-col-12 p-grid">
+            <!--confirmar-general button-->
+            <div class="p-col-6">
+              <h6>Confirmar general: sf-confirmar-general-btn:</h6>
+              <div class="p-grid">
+                <div class="p-col-4">
+                  <p>Disable: true</p>
+                  <sf-confirmar-general-btn
+                    [isDisabled]="true"
+                    label="Label de prueba"
+                    icon=""
+                    [class]=""
+                    (click)="funcionDePrueba()"
+                    >
+                  </sf-confirmar-general-btn>
+                </div>
+                <div class="p-col-4">
+                  <p>Disable: false</p>
+                  <sf-confirmar-general-btn
+                    [isDisabled]="false"
+                    label="Label de prueba"
+                    icon=""
+                    [class]=""
+                    (click)="funcionDePrueba()"
+                    >
+                  </sf-confirmar-general-btn>
+                </div>
+                <div class="p-col-4">
+                  <p>Con Icon</p>
+                  <sf-confirmar-general-btn
+                    label="Label de prueba"
+                    [isDisabled]="false"
+                    icon="pi pi-check"
+                    iconPos="left"
+                    [class]=""
+                    (click)="funcionDePrueba()"
+                    >
+                  </sf-confirmar-general-btn>
+                </div>
+              </div>
+            </div>
+            <!--regresar-general button-->
+            <div class="p-col-6">
+              <h6>Regresar general: sf-regresar-general-btn:</h6>
+              <div class="p-grid">
+                <div class="p-col-4">
+                  <p>Disable: true</p>
+                  <sf-regresar-general-btn
+                    [isDisabled]="true"
+                    label="Label de prueba"
+                    icon=""
+                    [class]=""
+                    (click)="funcionDePrueba()"
+                    >
+                  </sf-regresar-general-btn>
+                </div>
+                <div class="p-col-4">
+                  <p>Disable: false</p>
+                  <sf-regresar-general-btn
+                    [isDisabled]="false"
+                    label="Label de prueba"
+                    icon=""
+                    [class]=""
+                    (click)="funcionDePrueba()"
+                    >
+                  </sf-regresar-general-btn>
+                </div>
+                <div class="p-col-4">
+                  <p>Con Icon</p>
+                  <sf-regresar-general-btn
+                    label="Label de prueba"
+                    [isDisabled]="false"
+                    icon="pi pi-check"
+                    iconPos="right"
+                    [class]=""
+                    (click)="funcionDePrueba()"
+                    >
+                  </sf-regresar-general-btn>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="p-col-12 p-grid">
+            <!--Input number-->
+            <div class="p-col-6">
+              <h6>input number: sf-input-number:</h6>
+                <div class="p-grid">
+                  <div class="p-col-6">
+                    <p>Con label !== ' '</p>
+                    <sf-input-number
+                      formControlName="valor"
+                      [isDisabled]="false"
+                      [maxlength]=""
+                      label="{{'RECARGAS_PREPAGO.txtValor' | translate}} (*)"
+                      [placeholder]=0
+                      [mode]="'currency'"
+                      (copy)="$event.preventDefault()"
+                      (paste)="$event.preventDefault()"
+                    ></sf-input-number>
+                  </div>
+                  <div class="p-col-6">
+                    <p>Sin label === ' '</p>
+                    <sf-input-number
+                      formControlName="valor"
+                      [isDisabled]="false"
+                      [maxlength]=""
+                      label=""
+                      [placeholder]=0
+                      [mode]="'currency'"
+                      (copy)="$event.preventDefault()"
+                      (paste)="$event.preventDefault()"
+                    ></sf-input-number>
+                  </div>
+                </div>
+            </div>
+            <!--Input text-->
+            <div class="p-col-6">
+              <h6>input text: sf-input-text:</h6>
+                <div class="p-grid">
+                  <div class="p-col-6">
+                    <p>Con label !== ' '</p>
+                    <sf-input-text
+                      #identificacion
+                      autofocus
+                      formControlName="identificacion"
+                      [isDisabled]="false"
+                      [maxlength]=""
+                      label="{{'RECARGAS_PREPAGO.txtIdentificacion' | translate}} (*)"
+                      placeholder=" {{'RECARGAS_PREPAGO.txtIdentificacion' | translate | lowercase }}"
+                      (copy)="$event.preventDefault()"
+                      (paste)="$event.preventDefault()"
+                      (onBlur)="funcionDePrueba()"
+                    ></sf-input-text>
+                  </div>
+                  <div class="p-col-6">
+                    <p>Sin label === ' '</p>
+                    <sf-input-text
+                      #identificacion
+                      autofocus
+                      formControlName="identificacion"
+                      [isDisabled]="false"
+                      [maxlength]=""
+                      label=""
+                      placeholder=" {{'RECARGAS_PREPAGO.txtIdentificacion' | translate | lowercase }}"
+                      (copy)="$event.preventDefault()"
+                      (paste)="$event.preventDefault()"
+                      (onBlur)="funcionDePrueba()"
+                    ></sf-input-text>
+                  </div>
+                </div>
+            </div>
+
+          </div><!--fin p-formgrid-->
+          <div class="p-formgrid p-grid">
+
+          </div>
+        </form>
+
+        <form [formGroup]="selectForm">
+          <div class="p-col-6">
+          <h6>multiselect: sf-multiselect-fechas</h6>
+            <div class="p-grid">
+              <div class="p-col-6">
+                <p>Sin buscador === false</p>
+                <sf-multiselect-fechas
+                  formControlName="valor"
+                  [options]="sorteos"
+                  [placeholder]="'BALOTO.lbElegirSorteo' | translate"
+                  [optionLabel]="'fechaSorteo'"
+                  [optionValue]="'id'"
+                  [filter]="false"
+                  (sorteoSeleccionadoEmmit)="sorteoSeleccionado($event)"
+                  class="">
+                </sf-multiselect-fechas>
+              </div>
+              <div class="p-col-6">
+                <p>Con buscador === true</p>
+                <sf-multiselect-fechas
+                  formControlName="valor"
+                  [options]="sorteos"
+                  [placeholder]="'BALOTO.lbElegirSorteo' | translate"
+                  [optionLabel]="'fechaSorteo'"
+                  [optionValue]="'id'"
+                  [filter]="true"
+                  (sorteoSeleccionadoEmmit)="sorteoSeleccionado($event)"
+                  class="">
+                </sf-multiselect-fechas>
+              </div>
+            </div>
+          </div>
+        </form>
+        <div class="p-col-12 p-grid">
+          <h2>Tablas</h2>
+  <div class="p-fluid p-formgrid p-grid">
+					<!-- sf table -->
+					<div class="p-field p-col-12 p-md-12">
+						<h6>Table: sf-table</h6>
+						<sf-table
+							[cols]="columnas"
+							[dataTable]="listaDisponible"
+							[lazy]="lazy"
+							[paginator]="paginator"
+							[environment]="environment"
+						>
+						</sf-table>
+					</div>
+					<p-divider type="dashed" class="p-col-12"></p-divider>
+
+					<!-- sf-table-resultados-busqueda -->
+					<div class="p-field p-col-12 p-md-12">
+						<h6>Table: sf-table-resultados-busqueda</h6>
+						<sf-table-resultados-busqueda
+							[cols]="columnasTablaResultadoBusqueda"
+							[dataTable]="filasTablaResultadoBusqueda"
+							[lazy]="lazy"
+							[paginator]="paginator"
+							[rows]="environment.rowsPerPage"
+							(filaSeleccionada)="mostrarSeleccionado($event)"
+							[mostrarCheckbox]="true"
+						>
+						</sf-table-resultados-busqueda>
+					</div>
+					<p-divider type="dashed" class="p-col-12"></p-divider>
+
+					<!--  sf-table-celda-edit -->
+					<div class="p-field p-col-12 p-md-12">
+						<h6>Table: sf-table-celda-edit</h6>
+						<p><strong>Por defecto:</strong>Click en el campo para hacerlo editable</p>
+						<sf-table-celda-edit
+							[dataTable]="datosTableCeldaEdit"
+							[cols]="cabercerasTableCeldaEdit"
+							[comportamientoDefecto]="true"
+						>
+						</sf-table-celda-edit>
+						<hr />
+
+						<p>Columnas editables por defecto, los nombre de las columnas se pasan en el input array de strings</p>
+						<sf-table-celda-edit
+							[dataTable]="datosTableCeldaEdit"
+							[cols]="cabercerasTableCeldaEdit"
+							[colsEditables]="celdasEditables"
+							[comportamientoDefecto]="false"
+							(registrosModificados)="mostrarSeleccionado($event)"
+						>
+						</sf-table-celda-edit>
+					</div>
+					<p-divider type="dashed" class="p-col-12"></p-divider>
+
+					<!--  sf-table-rifas-reservar -->
+					<div class="p-field p-col-12 p-md-12">
+						<h6>Table rifas reservar: sf-table-rifas-reservar</h6>
+						<sf-table-rifas-reservar
+							[cols]="columnasReservarComponent"
+							[dataTable]="listaNumerosRifa"
+							[lazy]="lazy"
+							[paginator]="paginator"
+							(pagination)="consultaPaginador($event)"
+							(filaSeleccionada)="ObtenerRifasSeleccionadas($event)"
+							[environment]="environment"
+						>
+						</sf-table-rifas-reservar>
+					</div>
+					<p-divider type="dashed" class="p-col-12"></p-divider>
+
+					<!--  sf-table-rifas-ventas -->
+					<div class="p-field p-col-12 p-md-12">
+						<h6>Table rifas ventas: sf-table-rifas-ventas</h6>
+						<sf-table-rifas-ventas
+							[cols]="columnas"
+							[dataTable]="listaDisponible"
+							[radioSeleccionado]="radioSeleccionado"
+							[lazy]="lazy"
+							[paginator]="paginator"
+							(filaSeleccionada)="obtenerRadioSeleccionado($event)"
+							[environment]="environment"
+						>
+						</sf-table-rifas-ventas>
+					</div>
+					<p-divider type="dashed" class="p-col-12"></p-divider>
+
+					<!-- sf-table-sel-papeleria -->
+					<div class="p-field p-col-12 p-md-12">
+						<h6>Table seleciconar papeleria: sf-table-sel-papeleria</h6>
+						<sf-table-sel-papeleria
+							[cols]="columnasSelPapeleria"
+							[dataTable]="listaPapeleria"
+							[lazy]="lazy"
+							[paginator]="paginator"
+							[dataKey]="dataKey"
+							[idSeleccionado]="idSeleccionado"
+							styleClass="p-datatable-papeleria"
+							(filaSeleccionada)="seleccionarFila($event)"
+							(pagination)="refrescarDetalleTabla($event)"
+							[environment]="environment"
+						>
+						</sf-table-sel-papeleria>
+					</div>
+					<p-divider type="dashed" class="p-col-12"></p-divider>
+
+					<!-- sf-table-general -->
+					<div class="p-field p-col-12 p-md-12">
+						<h6>Table lista general: sf-table-general (usar para administrador - impresoras y usuarios)</h6>
+						<sf-table-general
+							[cols]="columnasAdminUsuarios"
+							[dataTable]="listaUsuarios"
+							[radioSeleccionado]="radioSeleccionado"
+							[lazy]="lazy"
+							[paginator]="paginator"
+							(filaSeleccionada)="obtenerRadioSeleccionado($event)"
+							[environment]="environment"
+						>
+						</sf-table-general>
+					</div>
+					<p-divider type="dashed" class="p-col-12"></p-divider>
+
+					<!-- Table carro compra: sf-table-carro-compras -->
+					<div class="p-field p-col-12 p-md-12">
+						<h6>Table carro compra: sf-table-carro-compras</h6>
+						<sf-table-carro-compras
+							[cols]="columnasTablaCarrito"
+							[paginator]="false"
+							(pagination)="refrescarDetalleTabla($event)"
+							[hasDetail]="false"
+							[hasDelete]="false"
+							[hasEdit]="false"
+							[hasFinish]="false"
+							[dataTable]="listaCarro"
+							(remover)="seleccionarFila($event)"
+							(onDelete)="seleccionarFila($event)"
+							[class]="'th--fsize--flex'"
+							[transaccion]=""
+							(accionFila)="seleccionarFila($event)"
+						>
+						</sf-table-carro-compras>
+					</div>
+					<p-divider type="dashed" class="p-col-12"></p-divider>
+
+					<!-- sf-nueva tabla xyz -->
+					<div class="p-field p-col-12 p-md-12">CONTENIDO NUEVO EJEMPLO</div>
+					<p-divider type="dashed" class="p-col-12"></p-divider>
+				</div>
+        <div class="p-col-12 p-grid">
+          <!-- <div class="p-col-4">
+            <h6>Mostrar modal: sf-tercero-modal</h6>
+            <sf-confirmar-general-btn
+              [isDisabled]="false"
+              label="Abrir tercero modal"
+              icon=""
+              [class]=""
+              (click)="funcionActivarModal()"
+            >
+            </sf-confirmar-general-btn>
+            <sf-tercero-modal
+              *ngIf="iniciarModal"
+              [identificacion]="12345"
+              [tipoDocumentoId]="tipoDocumento"
+              [servicioId]="servicioId"
+              [esEditarTercero]="esEditarTercero"
+              [esVisible]="esVisibleModalTercero"
+              (respuestaTercero)="resultadoBuscarTercero($event)"
+              (ocultarModal)="cerrarModal($event)"
+              (terceroEncontrado)="ponerIconoBusqueda($event)"
+              (nombreCliente)="colocarNombreCliente($event)"
+              (confirmacionCRM)="validaRespuestaCRM($event)">
+            </sf-tercero-modal>
+          </div> -->
+
+					<div class="p-col-4">
+						<h6>Mostrar modal: sf-buscador-maestra</h6>
+						<sf-confirmar-general-btn
+							[isDisabled]="false"
+							label="Abrir modal sf-buscador-maestra"
+							icon=""
+							[class]=""
+							(click)="activarModalMaestra()"
+						></sf-confirmar-general-btn>
+						<sf-buscador-maestra
+							[esVisible]="mostrarModalMaestra"
+							[modalBuscadorMaestra]="modalTiposIncentivo"
+							[columnasOcultas]="columnaOcultaModal"
+							[titulo]="'MAESTRA.modal' | translate"
+							(ocultarModal)="cerrarModalMaestra($event)"
+						></sf-buscador-maestra>
+					</div>
+					<div class="p-col-4">
+						<h6>Mostrar modal: sf-buscador-terceros</h6>
+						<sf-confirmar-general-btn
+							[isDisabled]="false"
+							label="Abrir modal sf-buscador-terceros"
+							icon=""
+							[class]=""
+							(click)="mostrarModalBuscarTercero = true"
+						></sf-confirmar-general-btn>
+						<sf-buscador-tercero-modal
+							[esVisible]="mostrarModalBuscarTercero"
+							[titulo]="'Usuarios'"
+							[apiTerceros]="environment.apiTerceros"
+							(ocultarModal)="mostrarModalBuscarTercero = false"
+							(clickUserIcon)="mostrarModalBuscarTercero = true"
+							(terceroInfo)="funcionGenericaPruebas('Tercero Encontrado', $event)"
+						></sf-buscador-tercero-modal>
+					</div>
+
+
+          <div class="p-col-12">
+            <h6>Carousel productos venta: sf-carousel-productos-venta</h6>
+            <sf-carousel-productos-venta
+              [listadoProductos]="listadoProductos"
+              [rutaCarpetaImagenes]="'assets/layout/images/apuestas/'"
+              [cantidadItemCarousel]="cantidadItemCarousel"
+              (productoEvent)="productoEvent($event)"
+              >
+            </sf-carousel-productos-venta>
+          </div>
+        </div>
+    </div>
+</div>
+<sf-card title="{{'BETPLAY.lblTitulo' | translate}}" showHelpIcon="true">
+  <div class="p-col-12 p-grid">
+    <div class="p-col-4">
+      <h4>Este es el contenido de la tarjeta sf-card</h4>
+        <sf-confirmar-general-btn
+          [isDisabled]="false"
+          label="Abrir help modal"
+          icon=""
+          [class]=""
+          (click)="funcionHelpModal()">
+        </sf-confirmar-general-btn>
+        <sf-help-modal *ngIf="openModal"
+          [title]="title"
+          [display]="openModal"
+          [dataModal]="infoModal"
+          (hideModal)="closeModal($event)">
+        </sf-help-modal>
+    </div>
+    <div class="p-col-4">
+      <form [formGroup]="consultaForm">
+        <h6>Calendar: sf-calendar</h6>
+        <sf-calendar
+          formControlName="fechaInicial"
+          [minDate]="minDate"
+          [maxDate]="maxDate"
+          class="custom-width">
+        </sf-calendar>
+        <!-- <h6>Calendar: sf-calendar-modal</h6>
+        <sf-calendar-modal
+          formControlName="fechaInicial"
+          [showTime]="false"
+          [minDate]="minDate"
+          [maxDate]="maxDate"
+          inputId="fechaInicial"
+          class="custom-width">
+        </sf-calendar-modal> -->
+      </form>
+    </div>
+
+    <div class="p-col-4">
+      <form [formGroup]="generoForm" >
+        <h6>Input radio button: sf-input-radio-button</h6>
+        <sf-input-radio-button
+          [name] = "'genero'"
+          [label] = "'TERCERO_MODAL.genero.label1' | translate"
+          [value] = "'TERCERO_MODAL.genero.value1' | translate"
+          formControlName="genero"
+          [(ngModel)]="idSeleccionado2"  >
+        </sf-input-radio-button>
+        <sf-input-radio-button
+          [name] = "'genero'"
+          [label] = "'TERCERO_MODAL.genero.label2' | translate"
+          [value] = "'TERCERO_MODAL.genero.value2' | translate"
+          formControlName="genero"
+          [(ngModel)]="idSeleccionado2"  >
+        </sf-input-radio-button>
+      </form>
+    </div>
+    <div class="p-col-4">
+      <form [formGroup]="ciudadesForm">
+        <h6>Autocomplete - ejemplo ciudades: sf-autocomplete</h6>
+            <sf-autocomplete
+              formControlName="ciudad"
+              [suggestions]="filteredCountries"
+              [field]="'name'"
+              [dropdown]="false"
+              [label]="'Este es un label de prueba para autocomplete'"
+              (completeMethod)="autocompleteMethod($event)"
+            >
+            </sf-autocomplete>
+      </form>
+    </div>
+    <div class="p-col-4">
+      <form [formGroup]="chipsForm">
+        <h6>Chips: sf-chips</h6>
+        <sf-chips
+          formControlName="chips"
+          [label]="'este es un label de max 5 componentes'"
+          [separator]="','"
+          [isDisabled]="false"
+          [max]="5"
+          [allowDuplicate]="true"
+          [addOnTab]="true"
+          [addOnBlur]="true"
+          >
+        </sf-chips>
+      </form>
+    </div>
+    <div class="p-col-4">
+      <form [formGroup]="selectForm">
+        <h6>Dropdown: sf-dropdown</h6>
+        <sf-dropdown
+          formControlName="valor"
+          [options]="sorteos"
+          [optionLabel]="'fechaSorteo'"
+          [optionValue]="'id'"
+          [filter]="false"
+          [readonly]="false"
+          [placeholder]="'Seleccione una fecha'"
+          [virtualScroll]="false"
+          [label]="'Es un ejemplo de dropdown'"
+          [itemSize]="20"
+        >
+        </sf-dropdown>
+      </form>
+    </div>
+    <div class="p-col-4">
+      <form [formGroup]="selectForm">
+        <h6>Input-mask: sf-input.mask</h6>
+        <sf-input-mask
+          formControlName="valor"
+          [label]="'Es un ejemplo de input mask'"
+          [type]="'text'"
+          [mask]="'(999) 999-9999'"
+          [placeholder]="'(999) 999-9999'"
+          [isDisabled]="false"
+          [readonly]="false"
+          [required]="false"
+        >
+        </sf-input-mask>
+      </form>
+    </div>
+    <!-- <div class="p-col-4">
+      <h6>Loading-modal sf-loading-modal</h6>
+      <sf-confirmar-general-btn
+        [isDisabled]="false"
+        label="Abrir loading modal"
+        icon=""
+        [class]=""
+        (click)="funcionActivarLoadingModal()"
+      >
+      </sf-confirmar-general-btn>
+      <sf-loading-modal
+        [mostrarModal]="activarLoadingModal"
+        [mensaje]="'Este es un mensaje de prueba para el loading modal'"
+        [closable]="true"
+        (ocultarModal)="cerrarModal($event)"
+      >
+    </sf-loading-modal>
+    </div> -->
+    <div class="p-col-6">
+      <form [formGroup]="selectForm">
+        <h6>multiselect: sf-multiselect</h6>
+          <div class="p-grid">
+            <div class="p-col-6">
+              <p>Sin buscador === false</p>
+              <sf-multiselect
+                formControlName="valor"
+                [options]="sorteos"
+                [placeholder]="'BALOTO.lbElegirSorteo' | translate"
+                [optionLabel]="'fechaSorteo'"
+                [optionValue]="'id'"
+                [filter]="false"
+                [isDisabled]="false"
+                [readonly]="false"
+                [label]="'Este es un label de ejemplo para multislect'"
+                (seleccionadoEmmit)="sorteoSeleccionado($event)"
+                class="">
+              </sf-multiselect>
+            </div>
+            <div class="p-col-6">
+              <p>Con buscador === true</p>
+              <sf-multiselect
+                formControlName="valor"
+                [options]="sorteos"
+                [placeholder]="'BALOTO.lbElegirSorteo' | translate"
+                [optionLabel]="'fechaSorteo'"
+                [optionValue]="'id'"
+                [filter]="true"
+                [isDisabled]="false"
+                [readonly]="false"
+                [label]="'Este es un label de ejemplo para multislect'"
+                (seleccionadoEmmit)="sorteoSeleccionado($event)"
+                class="">
+              </sf-multiselect>
+            </div>
+          </div>
+      </form>
+    </div>
+    <div class="p-col-6">
+      <form [formGroup]="selectForm">
+        <h6>text-area: sf-text-area</h6>
+        <div class="p-grid">
+          <div class="p-col-6">
+            <p>Habilitado - isDisabled y autoResize === false</p>
+              <sf-text-area
+                formControlName="valor"
+                [rows]="5"
+                [cols]="20"
+                [autoResize]="true"
+                [isDisabled]="false"
+                [label]="'Este es un ejemplo de label para text area'"
+              >
+              </sf-text-area>
+          </div>
+          <div class="p-col-6">
+            <p>Deshabilitado - isDisabled y autoResize === true</p>
+            <sf-text-area
+                formControlName="valor"
+                [rows]="5"
+                [cols]="20"
+                [autoResize]="true"
+                [isDisabled]="true"
+                [label]="'Este es un ejemplo de label para text area - disabled'"
+              >
+              </sf-text-area>
+          </div>
+          <div class="p-col-6">
+            <h6>checkbox: sf-checkbox</h6>
+              <sf-checkbox
+                formControlName="checkboxValidator"
+                [isDisabled]="false"
+                [label]="'Este es un ejemplo de checkbox'"
+                [binary]="true"
+              >
+              </sf-checkbox>
+          </div>
+        </div>
+				<h2>Picklist</h2>
+				<div class="p-col-12">
+					<sf-picklist
+						[data]="data"
+						filterBy="nombre"
+						campoPrincipal="nombreCorto"
+						campoSecundario="nombre"
+						(outList)="evento($event)"
+					></sf-picklist>
+				</div>
+      </form>
+    </div>
+  </div>
+</sf-card>
