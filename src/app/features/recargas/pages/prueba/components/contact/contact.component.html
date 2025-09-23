@@ -1,0 +1,32 @@
+<section class="contact">
+  <div class="contact__container">
+    <h2 class="contact__title">Contáctame</h2>
+    <p class="contact__subtitle">¿Tienes dudas? Déjame tus datos y te contacto.</p>
+
+    <form class="contact__form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <div class="contact__field">
+        <label class="contact__label" for="phone">Número de teléfono</label>
+        <input id="phone" type="tel" formControlName="phone" class="contact__input" placeholder="Ej: +573001112233" />
+        <div class="contact__error" *ngIf="phone?.touched && phone?.invalid">
+          <span *ngIf="phone?.errors?.['required']">El teléfono es obligatorio.</span>
+          <span *ngIf="phone?.errors?.['pattern']">Formato inválido. Usa solo números, con o sin +, 7-15 dígitos.</span>
+        </div>
+      </div>
+
+      <div class="contact__field">
+        <label class="contact__label" for="email">Correo electrónico</label>
+        <input id="email" type="email" formControlName="email" class="contact__input" placeholder="tu@correo.com" />
+        <div class="contact__error" *ngIf="email?.touched && email?.invalid">
+          <span *ngIf="email?.errors?.['required']">El correo es obligatorio.</span>
+          <span *ngIf="email?.errors?.['email']">Ingresa un correo válido.</span>
+        </div>
+      </div>
+
+      <button class="contact__button" type="submit" [disabled]="status==='submitting'">
+        {{ status==='submitting' ? 'Enviando…' : 'Enviar' }}
+      </button>
+
+      <p class="contact__success" *ngIf="status==='success'">¡Gracias! Me pondré en contacto pronto.</p>
+    </form>
+  </div>
+</section>

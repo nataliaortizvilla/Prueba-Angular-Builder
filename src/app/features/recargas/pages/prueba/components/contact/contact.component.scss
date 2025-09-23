@@ -1,0 +1,134 @@
+.contact {
+    width: 100%;
+    background: #f6f8ff;
+    padding: 60px 80px;
+    display: flex;
+    justify-content: center;
+    border-top: 1px solid #e4e7f3;
+}
+
+.contact__container {
+    width: 100%;
+    max-width: 960px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+}
+
+.contact__title {
+    color: #040659;
+    font-family: 'Poppins', sans-serif;
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1.5;
+    letter-spacing: -0.69px;
+    margin: 0;
+    text-align: center;
+}
+
+.contact__subtitle {
+    color: #3b425b;
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 1.5;
+    letter-spacing: -0.176px;
+    margin: 0;
+    text-align: center;
+}
+
+.contact__form {
+    width: 100%;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 7px rgba(0, 0, 0, 0.12);
+    padding: 24px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.contact__field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.contact__label {
+    color: #040659;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.contact__input {
+    height: 44px;
+    padding: 10px 12px;
+    border: 1.5px solid #ccd1e3;
+    border-radius: 8px;
+    outline: none;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    transition: border-color .2s ease, box-shadow .2s ease;
+    background: #fff;
+}
+
+.contact__input:focus {
+    border-color: #2B63F6;
+    box-shadow: 0 0 0 3px rgba(43, 99, 246, 0.15);
+}
+
+.contact__error {
+    color: #b00020;
+    font-size: 12px;
+    font-family: 'Inter', sans-serif;
+}
+
+.contact__button {
+    grid-column: 1 / -1;
+    justify-self: center;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 20px;
+    border-radius: 50px;
+    background: #2B63F6;
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -0.154px;
+    transition: background .2s ease, transform .05s ease;
+}
+
+.contact__button:hover {
+    background: #1f4fe0;
+}
+
+.contact__button:active {
+    transform: translateY(1px);
+}
+
+.contact__button:disabled {
+    opacity: .7;
+    cursor: not-allowed;
+}
+
+.contact__success {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: #0f7b3b;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+}
+
+@media (max-width: 768px) {
+    .contact {
+        padding: 40px 16px;
+    }
+
+    .contact__form {
+        grid-template-columns: 1fr;
+    }
+}
